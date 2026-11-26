@@ -1,5 +1,5 @@
 # Basic file with functions to show diffrent messages on terminal.
-source /etc/colors.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/colors.sh"
 
 # --------------------------------------------------------------------------------
 minfo()

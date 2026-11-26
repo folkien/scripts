@@ -1,4 +1,4 @@
-#!/usr/bin/python2.7
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 import os, random, argparse, time, sys, re
 
@@ -13,7 +13,7 @@ files = {}
 def createVirtualFile(section, filePath, fileSize):
     # assert filepath
     if len(filePath) == 0:
-        print 'createVirtualFile Wrong filePath.'
+        print('createVirtualFile Wrong filePath.')
         return
     # asser file size - create only files with size > 0
     if fileSize == 0:
@@ -72,14 +72,14 @@ if args.inputfile:
                         else:
                             sys.exit("Brak dostępu do pliku! Spróbuj wykonać polecenie jako root.")
         else:
-            print "File doesn't exist."
+            print("File doesn't exist.")
             sys.exit(1)
 
 # you may also want to remove whitespace characters like `\n` at the end of each line
 content = [x.strip() for x in content]
 
 #regex generating
-reSection = re.compile("^[ \t]*\.[a-z_]*[ .]")
+reSection = re.compile(r"^[ \t]*\.[a-z_]*[ .]")
 reHex = re.compile("0x[0-9A-Fa-f]*")
 
 # Parsowanie pliku
@@ -96,7 +96,7 @@ for index in range(len(content)):
             fileName = line[findSize.end():]
             #match
             storeElement(findSection.group(0), findAddress.group(0), findSize.group(0), fileName)
-            print "Line:", index, "Section :", findSection.group(0), "Address : ", findAddress.group(0), "Size : ", findSize.group(0), "File : ", fileName
+            print("Line:", index, "Section :", findSection.group(0), "Address : ", findAddress.group(0), "Size : ", findSize.group(0), "File : ", fileName)
 
         # check next line
         else:
@@ -108,15 +108,15 @@ for index in range(len(content)):
                 index = index + 1 # jump line
                 #match
                 storeElement(findSection.group(0), findAddress.group(0), findSize.group(0), fileName)
-                print "Line:", index, "Section :", findSection.group(0), "Address : ", findAddress.group(0), "Size : ", findSize.group(0), "File : ", fileName
+                print("Line:", index, "Section :", findSection.group(0), "Address : ", findAddress.group(0), "Size : ", findSize.group(0), "File : ", fileName)
 
 
 # Print sections informations
-print "# Code usage, sections."
-print "-----------------------"
+print("# Code usage, sections.")
+print("-----------------------")
 for section in sections:
-    print section,' : ', sections[section], ' bytes.'
-print "-----------------------"
+    print(section,' : ', sections[section], ' bytes.')
+print("-----------------------")
 
 #Create virtual filesystem
 for fileKey in files:

@@ -1,4 +1,4 @@
-#!/usr/bin/python2.7
+#!/usr/bin/env python3
 from __future__ import with_statement
 import re
 import sys
@@ -30,7 +30,7 @@ symbols = []
 with open("".join(sys.argv[1:])) as f:
     in_sections = True
     for line in f:
-        m = re.search('^([0-9A-Fx]+)\s+([0-9A-Fx]+)\s+((\[[ 0-9]+\])|\w+)\s+(.*?)\s*$', line)
+        m = re.search(r'^([0-9A-Fx]+)\s+([0-9A-Fx]+)\s+((\[[ 0-9]+\])|\w+)\s+(.*?)\s*$', line)
         if m:
             if in_sections:
                 sections.append(Section(eval(m.group(1)), eval(m.group(2)), m.group(3), m.group(5)))
@@ -60,8 +60,8 @@ total_size = 0
 for s in symbols:
     total_size += s.size
 
-sections.sort(lambda a,b: a.address - b.address)
-symbols.sort(lambda a,b: a.address - b.address)
+sections.sort(key=lambda item: item.address)
+symbols.sort(key=lambda item: item.address)
 
 def section_from_address(addr):
     for s in sections:
@@ -69,17 +69,17 @@ def section_from_address(addr):
             return s
     return None
 
-print "<html><head>"
-print "  <style>a { color: black; text-decoration: none; font-family:monospace }</style>"
-print "<body>"
-print "<table cellspacing='1px'>"
+print("<html><head>")
+print("  <style>a { color: black; text-decoration: none; font-family:monospace }</style>")
+print("<body>")
+print("<table cellspacing='1px'>")
 for sym in symbols:
     section = section_from_address(sym.address)
     height = (total_height/total_size) * sym.size
     font_size = 1.0 if height > 1.0 else height
-    print "<tr style='background-color:#%s;height:%gem;line-height:%gem;font-size:%gem'><td style='overflow:hidden'>" % \
-        (segment_colors[section.segment], height, height, font_size)
-    print "<a href='#%s'>%s</a>" % (sym.name, sym.name)
-    print "</td></tr>"
-print "</table>"
-print "</body></html>"
+    print("<tr style='background-color:#%s;height:%gem;line-height:%gem;font-size:%gem'><td style='overflow:hidden'>" % \
+        (segment_colors[section.segment], height, height, font_size))
+    print("<a href='#%s'>%s</a>" % (sym.name, sym.name))
+    print("</td></tr>")
+print("</table>")
+print("</body></html>")

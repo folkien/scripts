@@ -1,29 +1,18 @@
 #!/bin/bash
-# Git edycja N commitow na dotyłu gdzie N to pierwszy argument.
-source /etc/messages.sh
-NumberOfCommits=$1
-
-# Check if local changes occured and have t ostage
-localChanges=0
-git status | grep "Changes not staged" > /dev/null
-if [ $? -eq 0 ]; then
-    localChanges=1
-    git stash
+# Interactively edit N commits, or rebase onto the supplied revision.
+set -euo pipefail
+if [[ $# -ne 1 || -z $1 || $1 == -* ]]; then
+    echo "Usage: git-edit <positive commit count|revision>" >&2
+    exit 2
 fi
-
-
-# Check regular expression to determine if hash given or value
-re='^[0-9]+$'
-if [[ $NumberOfCommits =~ $re ]] ; then
-    minfo "Rebasing HEAD~${NumberOfCommits}."
-    git rebase -i HEAD~${NumberOfCommits}
-else
-    minfo "Rebasing to rev ${NumberOfCommits}."
-    git rebase -i ${NumberOfCommits}
-fi
-
-if [ $? -eq 0 ]; then
-    if [ $localChanges -eq 1 ]; then
-        git stash apply
+git rev-parse --git-dir >/dev/null
+revision=$1
+if [[ $revision =~ ^[0-9]+$ ]]; then
+    if [[ $revision =~ ^0+$ ]]; then
+        echo "Commit count must be positive." >&2
+        exit 2
     fi
+    revision="HEAD~$revision"
 fi
+git rev-parse --verify --end-of-options "${revision}^{commit}" >/dev/null
+exec git rebase --interactive --autostash "$revision"

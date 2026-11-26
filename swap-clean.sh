@@ -1,5 +1,5 @@
 #!/bin/bash
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 while true; do
     merror "Please disable RAM consuming applications."
     read -p "Applications disabled? [y/n] : " yn

@@ -1,4 +1,4 @@
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 [ $# -eq 0 ] && echo "Missing prefix" && exit -1
 
 prefix="${1}"

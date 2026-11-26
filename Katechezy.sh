@@ -1,5 +1,5 @@
 # Pope katecheza downloader
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 
 # Checks argument list
 if [ $# -ne 0 ]; then

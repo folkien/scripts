@@ -1,4 +1,4 @@
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 
 # Check PCI visibility
 lspci -k | grep -A 2 -E "(VGA|3D)" | grep NVIDIA

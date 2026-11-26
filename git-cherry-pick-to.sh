@@ -1,6 +1,6 @@
 #!/bin/bash
 # Git edycja N commitow na dotyłu gdzie N to pierwszy argument.
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 
 # Assert - changes stash
 git status | grep "Changes not staged" > /dev/null

@@ -1,0 +1,14 @@
+# Git aliases only; safe to source independently.
+# git upgrades
+alias g="git"
+alias git-log-today="git log --since=1am"
+alias git-log-thisweek="git log --since=\"7 days ago\""
+alias git-log-thismonth="git log --since=\"30 days ago\" --pretty=oneline"
+alias git-log-short="git log --pretty=oneline --decorate"
+alias git-log-origin="git log --pretty=oneline --decorate origin..HEAD"
+alias git-rebase-last='git-edit "@{upstream}"'
+alias git-svn-rebase-last="git-edit git-svn"
+alias git-am-patch="git am --signoff -3 --ignore-whitespace"
+alias git-update-branch-list="git remote update origin --prune"
+alias git-branch-ancestor="git branch-ancestor"
+alias git-branch-sort="git for-each-ref --sort=-committerdate refs/heads/ --format='%(authordate:short) %(color:red)%(objectname:short) %(color:yellow)%(refname:short)%(color:reset) (%(color:green)%(committerdate:relative)%(color:reset))'"

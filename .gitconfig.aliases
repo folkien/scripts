@@ -1,0 +1,15 @@
+[alias]
+    today = log --since=1am
+    ll = log
+    aa = add
+    pp = push
+    pl = pull
+    co = checkout
+    br = branch
+    ci = commit
+    cm = commit
+    st = status
+    last = log -1 HEAD
+    graph = log --graph --all --decorate
+    sync = !git-sync
+    branch-ancestor = "!f() { if [ $# -eq 0 ]; then set -- '@{upstream}'; fi; git merge-base \"$1\" \"${2:-HEAD}\"; }; f"

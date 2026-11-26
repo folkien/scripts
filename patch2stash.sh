@@ -1,4 +1,4 @@
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 # get current repository name
 RepoName=$(basename `git rev-parse --show-toplevel`)
 # find last modified file with repository name

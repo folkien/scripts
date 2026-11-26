@@ -1,4 +1,4 @@
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 
 # Arguments check
 if [ $# -eq 1 ]; then

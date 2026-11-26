@@ -1,42 +1,17 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 
 import subprocess as sp, os, math, sys, re
-from ConfigParser import ConfigParser
-from cStringIO import StringIO
+from configparser import ConfigParser
+from io import StringIO
 from optparse import OptionParser
 
 DBUS = 'qdbus org.kde.yakuake '
 
-class SortedDict(dict):
-    def __init__(self, *args, **kwargs):
-        dict.__init__(self, *args, **kwargs)
-        self.keyOrder = dict.keys(self)
-    def keys(self):
-        return self.keyOrder
-    def iterkeys(self):
-        for key in self.keyOrder:
-            yield key
-    __iter__ = iterkeys
-    def items(self):
-        return [(key, self[key]) for key in self.keyOrder]
-    def iteritems(self):
-        for key in self.keyOrder:
-            yield (key, self[key])
-    def values(self):
-        return [self[key] for key in self.keyOrder]
-    def itervalues(self):
-        for key in self.keyOrder:
-            yield self[key]
-    def __setitem__(self, key, val):
-        self.keyOrder.append(key)
-        dict.__setitem__(self, key, val)
-    def __delitem__(self, key):
-        self.keyOrder.remove(key)
-        dict.__delitem__(self, key)
+from collections import OrderedDict as SortedDict
 
 
 def get_stdout(cmd, **opts):
-    opts.update({'stdout': sp.PIPE})
+    opts.update({'stdout': sp.PIPE, 'text': True})
     if 'env' in opts:
         env, opts['env'] = opts['env'], os.environ.copy()
         opts['env'].update(env)
@@ -83,7 +58,7 @@ def format_sessions(tabs, fp):
         section = ('Tab %%0%dd' % tabpad) % (i+1)
         cp.add_section(section)
         cp.set(section, 'title', tab['title'])
-        cp.set(section, 'active', 1 if tab['active'] else 0)
+        cp.set(section, 'active', '1' if tab['active'] else '0')
         cp.set(section, 'cwd', tab['cwd'])
         cp.set(section, 'cmd', tab['cmd'])
     cp.write(fp)
@@ -96,10 +71,10 @@ def clear_sessions():
 
 def load_sessions(file):
     cp = ConfigParser(dict_type=SortedDict)
-    cp.readfp(file)
+    cp.read_file(file)
     sections = cp.sections()
     if not sections:
-        print >>sys.stderr, "No tab info found, aborting"
+        print("No tab info found, aborting", file=sys.stderr)
         sys.exit(1)
 
     # Clear existing sessions, but only if we have good info (above)
@@ -149,14 +124,14 @@ if __name__ == '__main__':
         if opts.outfile and opts.outfile != '-' and (
             not os.path.exists(opts.outfile)
             or opts.force_overwrite
-            or raw_input('Specified file exists, overwrite? [y/N] ').lower().startswith('y')):
+            or input('Specified file exists, overwrite? [y/N] ').lower().startswith('y')):
             fp = open(opts.outfile, 'w')
         format_sessions(get_sessions(), fp)
     elif opts.infile:
         fp = sys.stdin
         if opts.infile and opts.infile != '-':
             if not os.path.exists(opts.infile):
-                print >>sys.stderr, "ERROR: Input file (%s) does not exist." % opt.infile
+                print("ERROR: Input file (%s) does not exist." % opts.infile, file=sys.stderr)
                 sys.exit(1)
             fp = open(opts.infile, 'r')
         load_sessions(fp)

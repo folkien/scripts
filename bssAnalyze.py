@@ -1,4 +1,4 @@
-#!/usr/bin/python2.7
+#!/usr/bin/env python3
 import sys, re
 fname = sys.argv[-1]
 
@@ -16,7 +16,7 @@ def bssAnalyze(line):
 
     if (checkedLineNumber == 0):
         #BSS
-        resultBss = re.search("\.bss[A-Z.a-z_0-9]*",line)
+        resultBss = re.search(r"\.bss[A-Z.a-z_0-9]*",line)
         # if true then everything is in one line
         if (resultBss != None):
             currentBssName=resultBss.group(0)
@@ -25,7 +25,7 @@ def bssAnalyze(line):
             if (resultAddress != None):
                 currentBssAddress=resultAddress.group(0)[:18]
                 #Size and filename
-                print resultAddress.group(0)[18:] + " - " + currentBssName
+                print(resultAddress.group(0)[18:] + " - " + currentBssName)
             else:
                 checkedLineNumber=1
     else:
@@ -35,7 +35,7 @@ def bssAnalyze(line):
         if (resultAddress != None):
             currentBssAddress=resultAddress.group(0)[:18]
             #Size and filename
-            print resultAddress.group(0)[18:] + " -- " + currentBssName
+            print(resultAddress.group(0)[18:] + " -- " + currentBssName)
         checkedLineNumber=0
 #############################################
 

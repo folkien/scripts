@@ -7,6 +7,7 @@ echo "File $filename was modified $delta secs ago"
 
 if [ $delta -lt 120 ]; then
   # do something
+  :
 fi
 directory=$(filelist ./)
 

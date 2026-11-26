@@ -1,4 +1,4 @@
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 if [ -f .loadaddr  ]; then
     M_LOADADDR=$(cat .loadaddr)
 else

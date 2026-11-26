@@ -1,3 +1,15 @@
+#!/bin/bash
+# Install only repository commands without changing system configuration.
+if [[ "${1:-}" == "--commands" ]]; then
+    shift
+    exec python3 "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/install-commands.py" "$@"
+fi
+
+if [[ "${1:-}" == "--git-aliases" ]]; then
+    shift
+    exec python3 "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/install-git-aliases.py" "$@"
+fi
+
 # instalacja skryptów w systemie
 #
 # @param Argument - all - wszystko
@@ -215,18 +227,7 @@ sudo ln -sf $DIR/windows-bios-get-licensekey.sh windows-bios-get-licensekey
 
 # git modifications
 # -------------------------------------
-git config --global alias.today 'log --since=1am'
-git config --global alias.ll log
-git config --global alias.aa add
-git config --global alias.pp push
-git config --global alias.pl push
-git config --global alias.co checkout
-git config --global alias.br branch
-git config --global alias.cm commit
-git config --global alias.st status
-git config --global alias.last 'log -1 HEAD'
-git config --global alias.graph "log --graph --all --decorate"
-#git config --global alias.change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --env-filter \"if [[ \\\"$`echo $VAR`\\\" = '$OLD' ]]; then export $VAR='$NEW'; fi\" $@; }; f "
+python3 "$DIR/install-git-aliases.py" || exit $?
 git config --global mergetool.prompt false
 git config --global merge.tool kdiff3
 git config --global difftool.prompt false
@@ -234,7 +235,6 @@ git config --global diff.tool meld
 git config --global user.name "Sławomir Paszko"
 git config --global user.email "folkus@gmail.com"
 git config --global core.autocrlf input
-git config --global alias.branch-ancestor '!bash -c '\''diff -u <(git rev-list --first-parent "${1:-master}") <(git rev-list --first-parent "${2:-HEAD}") | sed -ne "s/^ //p" | head -1'\'' -'
 git config --global branch.sort -committerdate
 
 # Settings

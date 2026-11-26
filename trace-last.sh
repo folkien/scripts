@@ -1,5 +1,5 @@
 #Find and trace last trace
-source /etc/messages.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/messages.sh"
 unset -v latest
 for dir in `find . -type d`
 do

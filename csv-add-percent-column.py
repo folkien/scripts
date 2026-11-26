@@ -1,4 +1,4 @@
-#!/usr/bin/python2.7
+#!/usr/bin/env python3
 import sys
 
 def file_len(fname):
@@ -8,7 +8,7 @@ def file_len(fname):
     return i + 1
 
 if len(sys.argv)<2:
-    print "Give file name"
+    print("Give file name")
     sys.exit(-1)
 
 
